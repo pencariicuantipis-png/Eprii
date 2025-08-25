@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Ular ORON</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Game Ular ORON</h1>
+            <p class="tagline">Makan tulisan "ORON" untuk bertambah panjang!</p>
+        </header>
+        
+        <div class="game-container">
+            <div class="game-info">
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-label">Skor:</span>
+                        <span class="score-value" id="score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Panjang:</span>
+                        <span class="score-value" id="length">3</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Level:</span>
+                        <span class="score-value" id="level">1</span>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="startBtn" class="btn-start">▶ Mulai Game</button>
+                    <button id="pauseBtn" class="btn-pause" disabled>⏸ Jeda</button>
+                    <button id="resetBtn" class="btn-reset">🔄 Reset</button>
+                </div>
+                
+                <div class="instructions">
+                    <h3>🎮 Cara Bermain:</h3>
+                    <ul>
+                        <li>Gunakan tombol <strong>↑ ← ↓ →</strong> atau <strong>W A S D</strong> untuk menggerakkan ular</li>
+                        <li>Makan tulisan <strong class="oron-text">"ORON"</strong> untuk bertambah panjang</li>
+                        <li>Hindari tabrakan dengan dinding dan tubuh sendiri</li>
+                        <li>Setiap 5 <strong class="oron-text">ORON</strong> yang dimakan, level naik!</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="game-board">
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+                <div id="gameOver" class="game-over hidden">
+                    <h2>Game Over!</h2>
+                    <p>Skor Akhir: <span id="finalScore">0</span></p>
+                    <button id="restartBtn" class="btn-restart">🔄 Main Lagi</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Game Ular ORON | Dibuat dengan ❤️</p>
+            <p class="credit">Dikembangkan oleh: Muhammad Harbi</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

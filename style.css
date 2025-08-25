@@ -1,0 +1,322 @@
+/* === GLOBAL STYLES === */
+:root {
+    --primary-color: #27ae60;
+    --secondary-color: #2ecc71;
+    --accent-color: #e74c3c;
+    --dark-color: #2c3e50;
+    --light-color: #ecf0f1;
+    --board-color: #1a1a2e;
+    --snake-color: #00b894;
+    --oron-color: #fdcb6e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+}
+
+/* === HEADER STYLES === */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+h1 {
+    color: var(--snake-color);
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tagline {
+    color: var(--light-color);
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* === GAME CONTAINER STYLES === */
+.game-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.game-info {
+    flex: 1;
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.game-board {
+    flex: 1;
+    min-width: 400px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* === SCORE BOARD STYLES === */
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.score-item {
+    text-align: center;
+}
+
+.score-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--light-color);
+    margin-bottom: 5px;
+}
+
+.score-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+/* === BUTTON STYLES === */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.btn-start {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-start:hover {
+    background: var(--secondary-color);
+}
+
+.btn-pause {
+    background: #f39c12;
+    color: white;
+}
+
+.btn-pause:hover {
+    background: #e67e22;
+}
+
+.btn-reset {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-reset:hover {
+    background: #c0392b;
+}
+
+.btn-restart {
+    background: var(--primary-color);
+    color: white;
+    margin: 0 auto;
+}
+
+/* === INSTRUCTIONS STYLES === */
+.instructions {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.instructions h3 {
+    color: var(--snake-color);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.instructions ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.instructions li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.instructions li:before {
+    content: "🎯";
+    position: absolute;
+    left: 0;
+}
+
+.oron-text {
+    color: var(--oron-color);
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(253, 203, 110, 0.5);
+}
+
+/* === CANVAS STYLES === */
+#gameCanvas {
+    background: var(--board-color);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 3px solid rgba(255, 255, 255, 0.1);
+}
+
+/* === GAME OVER STYLES === */
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid var(--accent-color);
+    backdrop-filter: blur(10px);
+}
+
+.game-over h2 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.game-over p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--light-color);
+}
+
+.hidden {
+    display: none;
+}
+
+/* === FOOTER STYLES === */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.credit {
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--snake-color);
+}
+
+/* === RESPONSIVE STYLES === */
+@media (max-width: 900px) {
+    .game-container {
+        flex-direction: column;
+    }
+    
+    .game-info, .game-board {
+        min-width: 100%;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .tagline {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 500px) {
+    #gameCanvas {
+        width: 350px;
+        height: 350px;
+    }
+    
+    .controls {
+        flex-direction: column;
+    }
+    
+    button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* === ANIMATIONS === */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 5px var(--oron-color); }
+    50% { text-shadow: 0 0 20px var(--oron-color); }
+    100% { text-shadow: 0 0 5px var(--oron-color); }
+}
+
+.oron-text {
+    animation: glow 2s infinite;
+}
+
+.score-value {
+    animation: pulse 1s ease;
+}
